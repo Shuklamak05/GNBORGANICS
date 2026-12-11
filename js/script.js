@@ -13,16 +13,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mobileDrawer || !drawerOverlay) return;
     mobileDrawer.classList.add('active');
     mobileDrawer.setAttribute('aria-hidden', 'false');
+    mobileDrawer.removeAttribute('inert');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
     drawerOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (drawerClose) drawerClose.focus();
   };
 
   const closeDrawer = () => {
     if (!mobileDrawer || !drawerOverlay) return;
+    const wasOpen = mobileDrawer.classList.contains('active');
     mobileDrawer.classList.remove('active');
     mobileDrawer.setAttribute('aria-hidden', 'true');
+    mobileDrawer.setAttribute('inert', '');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
     drawerOverlay.classList.remove('active');
     document.body.style.overflow = '';
+    if (wasOpen && mobileToggle) mobileToggle.focus();
   };
 
   if (mobileToggle) mobileToggle.addEventListener('click', openDrawer);
@@ -185,14 +192,28 @@ const tipData = {
   }
 };
 
+let lastTipTrigger = null;
+
 function openTipModal(type) {
   const modal = document.getElementById('tipModal');
   const modalBody = document.getElementById('modalBody');
   if (modal && modalBody && tipData[type]) {
+    lastTipTrigger = document.activeElement;
     modalBody.innerHTML = tipData[type].content;
-    modal.classList.add('active');
+    const heading = modalBody.querySelector('.modal-heading');
+    if (heading) {
+      heading.id = 'modalTitle';
+      modal.setAttribute('aria-labelledby', 'modalTitle');
+    }
+    modal.inert = false;
+    modal.removeAttribute('inert');
     modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) {
+      requestAnimationFrame(() => closeBtn.focus());
+    }
   }
 }
 
@@ -201,9 +222,24 @@ function closeTipModal() {
   if (modal && modal.classList.contains('active')) {
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    modal.setAttribute('inert', '');
     document.body.style.overflow = '';
+    if (lastTipTrigger && typeof lastTipTrigger.focus === 'function') {
+      lastTipTrigger.focus();
+      lastTipTrigger = null;
+    }
   }
 }
+
+// Support direct agentic/deep-link opening via ?guide=aeration|seaweed|pest
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const guide = params.get('guide');
+  if (guide && tipData[guide]) {
+    openTipModal(guide);
+  }
+});
 
 // Close modal on clicking backdrop
 document.addEventListener('click', (e) => {
