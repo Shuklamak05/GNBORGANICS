@@ -10,13 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Toggle Mobile Menu
   const openDrawer = () => {
+    if (!mobileDrawer || !drawerOverlay) return;
     mobileDrawer.classList.add('active');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
     drawerOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   };
 
   const closeDrawer = () => {
+    if (!mobileDrawer || !drawerOverlay) return;
     mobileDrawer.classList.remove('active');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
     drawerOverlay.classList.remove('active');
     document.body.style.overflow = '';
   };
@@ -64,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aboutSection) return;
 
     const sectionPos = aboutSection.getBoundingClientRect().top;
-    const screenPos = window.innerHeight / 1.3;
+    const screenPos = window.innerHeight / 1.25;
 
     if (sectionPos < screenPos && !animated) {
       animated = true;
@@ -95,18 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', animateStats);
-  animateStats(); // check on load
+  animateStats();
 
-  // Contact Form Submission
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      alert(`Thank you, ${name}! Your inquiry has been sent. Our organic gardening specialist will reach out shortly.`);
-      contactForm.reset();
-    });
-  }
+  // Escape key closes open modal or mobile drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeTipModal();
+      closeDrawer();
+    }
+  });
 });
 
 // Tip Modal Data
@@ -114,57 +115,72 @@ const tipData = {
   aeration: {
     title: 'Aeration Tips & Tool Guide',
     content: `
-      <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 0.75rem; font-size: 1.5rem;">Why Soil Aeration Is Vital for Plant Health</h3>
-      <p style="margin-bottom: 1rem; color: #556B62; line-height: 1.65;">Just like leaves need air above ground, <strong>plant roots need oxygen below ground</strong> to breathe, absorb water, and take up nutrients. Compacted soil blocks airflow, starves roots of oxygen, slows beneficial soil microbes, and leads to waterlogging and root rot.</p>
+      <span class="modal-eyebrow">Field Note 01 &middot; Every 7&ndash;14 Days</span>
+      <h3 class="modal-heading">Why Soil Aeration Is Vital for Plant Health</h3>
+      <p class="modal-lead">Just like leaves need air above ground, <strong>plant roots need oxygen below ground</strong> to breathe, absorb water, and take up nutrients. Compacted soil blocks airflow, starves roots of oxygen, slows beneficial soil microbes, and leads to waterlogging and root rot.</p>
 
-      <h4 style="color: #1E4334; font-size: 1rem; margin-bottom: 0.5rem;">How Often Should You Aerate with Gardening Tools?</h4>
-      <ul style="margin-bottom: 1rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>Potted & Balcony Plants:</strong> Gently loosen the top 1–2 inches of soil <strong>once every 7–10 days</strong> using a hand cultivator or fork.</li>
-        <li><strong>Garden & Raised Beds:</strong> Aerate <strong>every 2 weeks (14 days)</strong>, and after heavy rain or watering once the surface feels slightly dry (never aerate soggy, muddy soil).</li>
-        <li><strong>Heavy Clay or Compacted Soil:</strong> Aerate deeply <strong>every 2–3 weeks</strong> during active growth and mix in organic compost or coco peat for lasting porosity.</li>
+      <h4 class="modal-subheading">How Often to Aerate with Gardening Tools</h4>
+      <ul class="modal-list">
+        <li><strong>Potted &amp; Balcony Plants:</strong> Gently loosen the top 1&ndash;2 inches of soil <strong>once every 7&ndash;10 days</strong> using a hand cultivator or fork.</li>
+        <li><strong>Garden &amp; Raised Beds:</strong> Aerate <strong>every 2 weeks (14 days)</strong>, and after heavy rain or watering once the surface feels slightly dry (never aerate soggy, muddy soil).</li>
+        <li><strong>Heavy Clay or Compacted Soil:</strong> Aerate deeply <strong>every 2&ndash;3 weeks</strong> during active growth and mix in organic compost or coco peat for lasting porosity.</li>
       </ul>
 
-      <h4 style="color: #1E4334; font-size: 1rem; margin-bottom: 0.5rem;">Best Practices & Signs Your Soil Needs Air</h4>
-      <ul style="margin-bottom: 1.25rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>Watch for warning signs:</strong> Water pooling on the surface, hard soil crusting, soil shrinking from pot edges, or yellowing leaves despite regular watering.</li>
-        <li><strong>Protect roots:</strong> Work 2–3 inches away from the main stem with rust-resistant hand tools so you boost oxygen flow without damaging anchor roots.</li>
+      <h4 class="modal-subheading">Best Practices &amp; Signs Soil Needs Air</h4>
+      <ul class="modal-list">
+        <li><strong>Warning signs:</strong> Water pooling on the surface, hard soil crusting, soil shrinking from pot edges, or yellowing leaves despite regular watering.</li>
+        <li><strong>Protect roots:</strong> Work 2&ndash;3 inches away from the main stem with rust-resistant hand tools so you boost oxygen flow without disturbing anchor roots.</li>
       </ul>
 
       <div class="modal-product-box">
         <div>
           <strong>Recommended Tool:</strong> GnB Ergonomic Gardening Tools Set
-          <div style="font-size: 0.85rem; color: #556B62;">Stainless steel & wooden hand tools built for effortless weekly soil aeration.</div>
+          <div class="modal-product-sub">Stainless steel &amp; wooden hand tools built for effortless weekly soil aeration.</div>
         </div>
         <a href="https://amzn.in/d/020gAHyi" target="_blank" rel="noopener" class="modal-product-link">View Tools <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       </div>
 
-      <a href="https://amzn.in/d/020gAHyi" target="_blank" rel="noopener" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop GnB Gardening Tools on Amazon</a>
+      <a href="https://amzn.in/d/020gAHyi" target="_blank" rel="noopener" class="btn btn-primary w-100">
+        Shop GnB Gardening Tools on Amazon <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
     `
   },
   seaweed: {
     title: 'Liquid Seaweed Foliar Spray Guide',
     content: `
-      <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 1rem; font-size: 1.5rem;">Maximizing Yield with Seaweed Extract</h3>
-      <p style="margin-bottom: 1rem; color: #556B62;">GnB Cold-Processed Seaweed Extract contains natural cytokinins, auxins, and over 60 trace minerals essential for rapid cell division.</p>
-      <ul style="margin-bottom: 1.5rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
+      <span class="modal-eyebrow">Field Note 02 &middot; Foliar Nutrition</span>
+      <h3 class="modal-heading">Maximizing Yield with Seaweed Extract</h3>
+      <p class="modal-lead">GnB Cold-Processed Seaweed Extract contains natural cytokinins, auxins, and over 60 trace minerals essential for rapid cell division and vibrant foliage.</p>
+
+      <h4 class="modal-subheading">Dosage &amp; Seasonal Schedule</h4>
+      <ul class="modal-list">
         <li><strong>Dilution Ratio:</strong> Mix <strong>10 ml</strong> of seaweed liquid in <strong>1 Litre</strong> of clean water.</li>
-        <li><strong>Application Timing:</strong> Spray during early morning (6 AM - 8 AM) or late evening to prevent solar evaporation.</li>
-        <li><strong>Frequency:</strong> Apply every <strong>7–10 days</strong> for regular growth — every <strong>7 days in summer</strong>, and every <strong>15 days in extreme winter</strong>.</li>
+        <li><strong>Application Timing:</strong> Spray during early morning (6 AM &ndash; 8 AM) or late evening to prevent solar evaporation.</li>
+        <li><strong>Frequency:</strong> Apply every <strong>7&ndash;10 days</strong> for regular growth &mdash; every <strong>7 days in summer</strong>, and every <strong>15 days in extreme winter</strong>.</li>
       </ul>
-      <a href="https://www.amazon.in/stores/GnBGrowBloom/page/3918E25A-149A-4313-91D2-152F856A124C" target="_blank" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop Seaweed Extract on Amazon</a>
+
+      <a href="https://amzn.in/d/01C9aNj6" target="_blank" rel="noopener" class="btn btn-primary w-100">
+        Shop Seaweed Extract on Amazon <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
     `
   },
   pest: {
     title: 'Natural Organic Pest Control',
     content: `
-      <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 1rem; font-size: 1.5rem;">Protecting Plants Without Synthetic Pesticides</h3>
-      <p style="margin-bottom: 1rem; color: #556B62;">Protect your home-grown vegetables, herbs, and flowers safely without harming bees, pets, or family members.</p>
-      <ul style="margin-bottom: 1.5rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>Seaweed Extract Liquid Spray:</strong> Mix <strong>10 ml</strong> of GnB Seaweed Extract liquid in <strong>1 Litre</strong> of water and spray onto foliage — when sprayed regularly, it boosts natural plant defense and acts as effective natural pest management.</li>
+      <span class="modal-eyebrow">Field Note 03 &middot; Natural Defense</span>
+      <h3 class="modal-heading">Protecting Plants Without Synthetic Pesticides</h3>
+      <p class="modal-lead">Protect your home-grown vegetables, herbs, and flowers safely without harming bees, pets, or family members.</p>
+
+      <h4 class="modal-subheading">Organic Protection Routine</h4>
+      <ul class="modal-list">
+        <li><strong>Seaweed Extract Liquid Spray:</strong> Mix <strong>10 ml</strong> of GnB Seaweed Extract liquid in <strong>1 Litre</strong> of water and spray onto foliage &mdash; when sprayed regularly, it boosts natural plant defense and acts as effective natural pest management.</li>
         <li><strong>Companion Planting:</strong> Grow marigolds near tomatoes to deter harmful root nematodes and aphids.</li>
-        <li><strong>Good Insects:</strong> Encourage ladybugs and lacewings which naturally feed on whiteflies and spider mites.</li>
+        <li><strong>Beneficial Insects:</strong> Encourage ladybugs and lacewings which naturally feed on whiteflies and spider mites.</li>
       </ul>
-      <a href="https://amzn.in/d/01C9aNj6" target="_blank" rel="noopener" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop Seaweed Extract Liquid on Amazon</a>
+
+      <a href="https://amzn.in/d/01C9aNj6" target="_blank" rel="noopener" class="btn btn-primary w-100">
+        Shop Seaweed Extract Liquid on Amazon <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
     `
   }
 };
@@ -175,17 +191,21 @@ function openTipModal(type) {
   if (modal && modalBody && tipData[type]) {
     modalBody.innerHTML = tipData[type].content;
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   }
 }
 
 function closeTipModal() {
   const modal = document.getElementById('tipModal');
-  if (modal) {
+  if (modal && modal.classList.contains('active')) {
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 }
 
-// Close modal on clicking outside content
+// Close modal on clicking backdrop
 document.addEventListener('click', (e) => {
   const modal = document.getElementById('tipModal');
   if (e.target === modal) {
