@@ -111,19 +111,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Tip Modal Data
 const tipData = {
-  soil: {
-    title: 'Soil Preparation & Aeration Guide',
+  aeration: {
+    title: 'Aeration Tips & Tool Guide',
     content: `
-      <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 1rem; font-size: 1.5rem;">Building Superior Organic Soil</h3>
-      <p style="margin-bottom: 1rem; color: #556B62;">Healthy soil is the foundation of any thriving organic garden. Here is the step-by-step ratio recommended by GnB agronomists:</p>
-      <ul style="margin-bottom: 1.5rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>40% GnB Organic Potting Soil Base</strong></li>
-        <li><strong>30% Enriched Vermicompost / Earthworm Castings</strong></li>
-        <li><strong>20% Coco Peat for aeration & moisture preservation</strong></li>
-        <li><strong>10% Bio-Fertiliser & Neem Cake Powder</strong></li>
+      <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 0.75rem; font-size: 1.5rem;">Why Soil Aeration Is Vital for Plant Health</h3>
+      <p style="margin-bottom: 1rem; color: #556B62; line-height: 1.65;">Just like leaves need air above ground, <strong>plant roots need oxygen below ground</strong> to breathe, absorb water, and take up nutrients. Compacted soil blocks airflow, starves roots of oxygen, slows beneficial soil microbes, and leads to waterlogging and root rot.</p>
+
+      <h4 style="color: #1E4334; font-size: 1rem; margin-bottom: 0.5rem;">How Often Should You Aerate with Gardening Tools?</h4>
+      <ul style="margin-bottom: 1rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
+        <li><strong>Potted & Balcony Plants:</strong> Gently loosen the top 1–2 inches of soil <strong>once every 7–10 days</strong> using a hand cultivator or fork.</li>
+        <li><strong>Garden & Raised Beds:</strong> Aerate <strong>every 2 weeks (14 days)</strong>, and after heavy rain or watering once the surface feels slightly dry (never aerate soggy, muddy soil).</li>
+        <li><strong>Heavy Clay or Compacted Soil:</strong> Aerate deeply <strong>every 2–3 weeks</strong> during active growth and mix in organic compost or coco peat for lasting porosity.</li>
       </ul>
-      <p style="margin-bottom: 1.5rem; color: #556B62;">Ensure containers have proper drainage holes and top up with GnB Growth Booster every 15 days.</p>
-      <a href="https://www.amazon.in/stores/GnBGrowBloom/page/3918E25A-149A-4313-91D2-152F856A124C" target="_blank" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Get Potting Mix on Amazon</a>
+
+      <h4 style="color: #1E4334; font-size: 1rem; margin-bottom: 0.5rem;">Best Practices & Signs Your Soil Needs Air</h4>
+      <ul style="margin-bottom: 1.25rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
+        <li><strong>Watch for warning signs:</strong> Water pooling on the surface, hard soil crusting, soil shrinking from pot edges, or yellowing leaves despite regular watering.</li>
+        <li><strong>Protect roots:</strong> Work 2–3 inches away from the main stem with rust-resistant hand tools so you boost oxygen flow without damaging anchor roots.</li>
+      </ul>
+
+      <div class="modal-product-box">
+        <div>
+          <strong>Recommended Tool:</strong> GnB Ergonomic Gardening Tools Set
+          <div style="font-size: 0.85rem; color: #556B62;">Stainless steel & wooden hand tools built for effortless weekly soil aeration.</div>
+        </div>
+        <a href="https://amzn.in/d/020gAHyi" target="_blank" rel="noopener" class="modal-product-link">View Tools <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <a href="https://amzn.in/d/020gAHyi" target="_blank" rel="noopener" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop GnB Gardening Tools on Amazon</a>
     `
   },
   seaweed: {
@@ -132,9 +147,9 @@ const tipData = {
       <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 1rem; font-size: 1.5rem;">Maximizing Yield with Seaweed Extract</h3>
       <p style="margin-bottom: 1rem; color: #556B62;">GnB Cold-Processed Seaweed Extract contains natural cytokinins, auxins, and over 60 trace minerals essential for rapid cell division.</p>
       <ul style="margin-bottom: 1.5rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>Dilution Ratio:</strong> Mix 3ml - 5ml of seaweed liquid per 1 Litre of clean water.</li>
+        <li><strong>Dilution Ratio:</strong> Mix <strong>10 ml</strong> of seaweed liquid in <strong>1 Litre</strong> of clean water.</li>
         <li><strong>Application Timing:</strong> Spray during early morning (6 AM - 8 AM) or late evening to prevent solar evaporation.</li>
-        <li><strong>Frequency:</strong> Apply once every 10–14 days during active growth and flowering stages.</li>
+        <li><strong>Frequency:</strong> Apply every <strong>7–10 days</strong> for regular growth — every <strong>7 days in summer</strong>, and every <strong>15 days in extreme winter</strong>.</li>
       </ul>
       <a href="https://www.amazon.in/stores/GnBGrowBloom/page/3918E25A-149A-4313-91D2-152F856A124C" target="_blank" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop Seaweed Extract on Amazon</a>
     `
@@ -145,11 +160,11 @@ const tipData = {
       <h3 style="font-family: 'Playfair Display', serif; color: #1E4334; margin-bottom: 1rem; font-size: 1.5rem;">Protecting Plants Without Synthetic Pesticides</h3>
       <p style="margin-bottom: 1rem; color: #556B62;">Protect your home-grown vegetables, herbs, and flowers safely without harming bees, pets, or family members.</p>
       <ul style="margin-bottom: 1.5rem; padding-left: 1.25rem; color: #334155; line-height: 1.7;">
-        <li><strong>Neem Oil Spray:</strong> Emulsify 5ml organic neem oil with a drop of mild liquid soap in 1L water.</li>
+        <li><strong>Seaweed Extract Liquid Spray:</strong> Mix <strong>10 ml</strong> of GnB Seaweed Extract liquid in <strong>1 Litre</strong> of water and spray onto foliage — when sprayed regularly, it boosts natural plant defense and acts as effective natural pest management.</li>
         <li><strong>Companion Planting:</strong> Grow marigolds near tomatoes to deter harmful root nematodes and aphids.</li>
         <li><strong>Good Insects:</strong> Encourage ladybugs and lacewings which naturally feed on whiteflies and spider mites.</li>
       </ul>
-      <a href="https://www.amazon.in/stores/GnBGrowBloom/page/3918E25A-149A-4313-91D2-152F856A124C" target="_blank" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop Organic Care on Amazon</a>
+      <a href="https://amzn.in/d/01C9aNj6" target="_blank" rel="noopener" class="btn btn-amazon w-100" style="display: flex; justify-content: center; text-align: center;"><i class="fa-solid fa-cart-shopping"></i> Shop Seaweed Extract Liquid on Amazon</a>
     `
   }
 };
